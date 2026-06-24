@@ -29,7 +29,7 @@ class CartController extends Controller
                     'id' => $product->id,
                     'name' => $product->name,
                     'price' => $product->price,
-                    'image' => $product->main_image,
+                    'image' => $product->image_url,
                     'qty' => $qty,
                     'line_total' => $line,
                 ];

@@ -1,9 +1,3 @@
-  =>  Template Name    : Fruitables - Vegetable Website Template
+TechNova Store Laravel e-commerce views.
 
-  =>  Template Link    : https://htmlcodex.com/vegetable-website-template
-
-  =>  Template License : https://htmlcodex.com/license (or read the LICENSE.txt file)
-
-  =>  Template Author  : HTML Codex
-
-  =>  Author Website   : https://htmlcodex.com
+The storefront has been converted from the original template into a modern electronics shop for smartphones, laptops, tablets, accessories, gaming devices, wearables, headphones, and computer hardware.

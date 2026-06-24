@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" role="img" aria-label="Apple Watch Series 9">
+  <rect width="900" height="650" fill="#f1f5f9"/>
+  <rect x="370" y="40" width="160" height="150" rx="55" fill="#1e293b"/>
+  <rect x="370" y="460" width="160" height="150" rx="55" fill="#1e293b"/>
+  <rect x="285" y="155" width="330" height="340" rx="88" fill="#0f172a"/>
+  <rect x="322" y="194" width="256" height="262" rx="60" fill="#083344"/>
+  <circle cx="450" cy="325" r="92" fill="#22d3ee"/>
+  <path d="M450 255v75l58 38" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

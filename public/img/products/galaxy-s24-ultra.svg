@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" role="img" aria-label="Samsung Galaxy S24 Ultra">
+  <rect width="900" height="650" fill="#f5f7fb"/>
+  <circle cx="735" cy="125" r="180" fill="#06b6d4" opacity=".13"/>
+  <rect x="225" y="86" width="450" height="492" rx="34" fill="#0f172a"/>
+  <rect x="248" y="112" width="404" height="440" rx="22" fill="#e2e8f0"/>
+  <path d="M305 475h290" stroke="#0f172a" stroke-width="18" stroke-linecap="round"/>
+  <rect x="300" y="165" width="300" height="250" rx="24" fill="#0ea5e9"/>
+  <path d="M330 360l82-92 62 66 42-45 68 71z" fill="#cffafe"/>
+  <circle cx="510" cy="220" r="31" fill="#f8fafc"/>
+</svg>

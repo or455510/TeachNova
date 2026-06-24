@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" role="img" aria-label="USB-C hub">
+  <rect width="900" height="650" fill="#f8fafc"/>
+  <rect x="190" y="230" width="520" height="190" rx="45" fill="#0f172a"/>
+  <rect x="250" y="280" width="95" height="65" rx="12" fill="#38bdf8"/>
+  <rect x="395" y="280" width="95" height="65" rx="12" fill="#94a3b8"/>
+  <rect x="540" y="280" width="95" height="65" rx="12" fill="#22d3ee"/>
+  <path d="M710 325h95c35 0 35-52 0-52h-40" fill="none" stroke="#0f172a" stroke-width="22" stroke-linecap="round"/>
+</svg>

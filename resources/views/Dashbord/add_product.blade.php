@@ -382,7 +382,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mahmoud Reda</title>
+    <title>TechNova Admin - Products</title>
 
     <!-- link file fontAwesome -->
 
@@ -439,24 +439,19 @@
         @forelse($products as $product)
             <tr>
                 <td class="checkboxtable"><input type="checkbox"></td>
-                    @php
-                        $img = $product->main_image
-                            ? asset('storage/' . $product->main_image)
-                            : asset('img/vegetable-item-6.jpg');
-                    @endphp
                 <td>
                     <img
-                        src="{{ $img }}"
+                        src="{{ $product->image_url }}"
                         alt="{{ $product->name }}"
                         style="width:60px;height:60px;object-fit:cover;border-radius:8px;">
                 </td>
 
                 <td>{{ $product->name }}</td>
 
-                <td>{{ $product->price }} جنيه</td>
+                <td>${{ number_format($product->price, 2) }}</td>
 
 
-                <td>{{ $product->category?->name ?? 'بدون قسم' }}</td>
+                <td>{{ $product->category?->name ?? 'Uncategorized' }}</td>
 
                 <td>
                     <form action="{{ route('admin.products.destroy', $product) }}" method="POST">
@@ -518,11 +513,6 @@
                     <div class="inp">
                         <label>السعر</label>
                         <input type="number" step="0.01" name="price" value="{{ old('price') }}" required>
-                    </div>
-
-                    <div class="inp">
-                        <label>السعر قبل الخصم</label>
-                        <input type="number" step="0.01" name="old_price" value="{{ old('old_price') }}">
                     </div>
 
                     <div class="inp">

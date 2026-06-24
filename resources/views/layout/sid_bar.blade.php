@@ -1,5 +1,5 @@
     <div class="side-bar">
-        <a href="#" class="logo"><span>X</span>Premo</a>
+        <a href="#" class="logo"><span>Tech</span>Nova</a>
 
     <ul class="side-links">
         <li><a href="{{ route('admin.Dashbord') }}"><i class="fa-solid fa-house"></i>لوحة التحكم</a></li>

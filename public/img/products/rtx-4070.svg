@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" role="img" aria-label="RTX 4070 Graphics Card">
+  <rect width="900" height="650" fill="#ecfeff"/>
+  <rect x="115" y="185" width="670" height="280" rx="28" fill="#0f172a"/>
+  <rect x="145" y="215" width="610" height="220" rx="18" fill="#1e293b"/>
+  <circle cx="305" cy="325" r="88" fill="#020617"/>
+  <circle cx="305" cy="325" r="48" fill="#0ea5e9"/>
+  <circle cx="590" cy="325" r="88" fill="#020617"/>
+  <circle cx="590" cy="325" r="48" fill="#0ea5e9"/>
+  <rect x="795" y="250" width="30" height="140" rx="6" fill="#64748b"/>
+  <path d="M210 490h230" stroke="#94a3b8" stroke-width="28" stroke-linecap="round"/>
+</svg>

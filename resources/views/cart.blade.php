@@ -56,8 +56,7 @@
                             <tbody>
                                 @foreach($items as $item)
                                     @php
-                                        $img = $item['image'] ?? null;
-                                        $imgSrc = $img ? asset('storage/' . $img) : asset('img/vegetable-item-3.png');
+                                        $imgSrc = $item['image'] ?? asset('img/products/placeholder.svg');
                                     @endphp
 
                                     <tr>

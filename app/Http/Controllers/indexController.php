@@ -11,8 +11,8 @@ class indexController extends Controller
 {
     public function index()
     {
-        $categories = Category::all();
-        $reviews = reviews::all();
+        $categories = Category::withCount('products')->get();
+        $reviews = reviews::latest()->get();
         $products = Products::with('category')->get();
 
         return view('index', compact('categories', 'products', 'reviews'));

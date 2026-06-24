@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" role="img" aria-label="Logitech MX Master 3S">
+  <rect width="900" height="650" fill="#f1f5f9"/>
+  <ellipse cx="450" cy="338" rx="210" ry="270" fill="#111827"/>
+  <path d="M450 82v218" stroke="#38bdf8" stroke-width="16" stroke-linecap="round"/>
+  <path d="M450 118c-65 14-118 83-132 178" fill="none" stroke="#334155" stroke-width="24" stroke-linecap="round"/>
+  <path d="M450 118c65 14 118 83 132 178" fill="none" stroke="#334155" stroke-width="24" stroke-linecap="round"/>
+  <rect x="421" y="150" width="58" height="84" rx="29" fill="#0ea5e9"/>
+  <circle cx="310" cy="382" r="36" fill="#1e293b"/>
+</svg>

@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mahmoud Reda</title>
+    <title>TechNova Admin - Orders</title>
 
     <!-- link file fontAwesome -->
 
@@ -185,9 +185,7 @@
                                     @forelse ($order->items as $item)
                                         <tr>
                                             <td>
-                                                <img src="{{ $item->product && $item->product->main_image
-                                                    ? asset('storage/' . $item->product->main_image)
-                                                    : asset('img/placeholder.jpg') }}"
+                                                <img src="{{ $item->product ? $item->product->image_url : asset('img/products/placeholder.svg') }}"
                                                     alt="">
                                             </td>
 

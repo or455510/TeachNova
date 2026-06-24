@@ -72,7 +72,7 @@ class CheckoutController extends Controller
                 'name'       => $p->name,
                 'price'      => (float)$p->price,
                 'qty'        => (int)$qty,
-                'image'      => $p->main_image ?? null,
+                'image'      => $p->image_url,
             ];
         }
 

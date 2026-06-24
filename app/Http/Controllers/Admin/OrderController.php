@@ -108,7 +108,6 @@ class OrderController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string'],
             'price' => ['required', 'numeric', 'min:0'],
-            'old_price' => ['nullable', 'numeric', 'min:0'],
             'category_id' => ['required', 'exists:categories,id'],
             'main_image' => ['required', 'image', 'mimetypes:image/jpeg,image/png,image/webp', 'max:2048'],
         ]);
@@ -123,7 +122,6 @@ class OrderController extends Controller
             'name' => $request->name,
             'description' => $request->description,
             'price' => $request->price,
-            'old_price' => $request->old_price,
             'category_id' => $request->category_id,
             'main_image' => $imagePath,
         ]);
@@ -139,8 +137,8 @@ class OrderController extends Controller
 
     public function destroyProduct(Products $product)
     {
-        if ($product->image && Storage::disk('public')->exists($product->image)) {
-            Storage::disk('public')->delete($product->image);
+        if ($product->main_image && Storage::disk('public')->exists($product->main_image)) {
+            Storage::disk('public')->delete($product->main_image);
         }
 
         $product->delete();

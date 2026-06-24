@@ -278,7 +278,7 @@
 /*** service End ***/
 
 
-/*** Fruits Start ***/
+/*** Product Grid Start ***/
 .fruite .tab-class .nav-item a.active {
     background: var(--bs-secondary) !important;
 }
@@ -320,7 +320,7 @@
 .fruite .fruite-item .fruite-img img:hover {
     transform: scale(1.3);
 }
-/*** Fruits End ***/
+/*** Product Grid End ***/
 
 
 /*** vesitable Start ***/
@@ -497,3 +497,238 @@
 }
 /*** Footer End ***/
 
+/*** TechNova Store Theme ***/
+:root {
+    --bs-primary: #0ea5e9;
+    --bs-secondary: #22d3ee;
+    --bs-dark: #0f172a;
+    --bs-light: #f8fafc;
+}
+
+body {
+    font-family: "Inter", "Open Sans", sans-serif;
+    color: #475569;
+    background: #ffffff;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+    font-family: "Inter", "Raleway", sans-serif;
+    color: #0f172a;
+    letter-spacing: 0;
+}
+
+a {
+    color: #0ea5e9;
+}
+
+a:hover {
+    color: #0369a1;
+}
+
+.text-primary {
+    color: #0ea5e9 !important;
+}
+
+.text-secondary {
+    color: #22d3ee !important;
+}
+
+.bg-primary {
+    background-color: #0f172a !important;
+}
+
+.bg-secondary {
+    background: linear-gradient(135deg, #0ea5e9, #22d3ee) !important;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    border-color: #0ea5e9;
+}
+
+.btn-primary:hover,
+.btn.border-secondary:hover {
+    background: #0f172a !important;
+    border-color: #0f172a !important;
+    color: #ffffff !important;
+}
+
+.border-secondary {
+    border-color: #0ea5e9 !important;
+}
+
+.border-primary {
+    border-color: #dbeafe !important;
+}
+
+.topbar {
+    border-radius: 0 0 16px 16px;
+    padding: 14px 20px;
+}
+
+.navbar {
+    height: 104px;
+    box-shadow: 0 14px 40px rgba(15, 23, 42, 0.08);
+}
+
+.navbar-brand {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+.navbar-brand h1 {
+    margin-bottom: 4px;
+    font-weight: 800;
+}
+
+.brand-tagline {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.hero-header {
+    background:
+        linear-gradient(110deg, rgba(7, 21, 45, 0.96), rgba(14, 43, 79, 0.88)),
+        url(../img/products/hero-tech.svg);
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.technova-hero {
+    min-height: 680px;
+    display: flex;
+    align-items: center;
+}
+
+.technova-hero .display-3 {
+    color: #ffffff !important;
+}
+
+.hero-device-card {
+    overflow: hidden;
+    border-radius: 18px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.hero-device-card img {
+    aspect-ratio: 1.35 / 1;
+    object-fit: cover;
+}
+
+.page-header {
+    background:
+        linear-gradient(110deg, rgba(7, 21, 45, 0.9), rgba(14, 43, 79, 0.78)),
+        url(../img/products/banner-tech.svg);
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.featurs .featurs-item,
+.product-card,
+.related-card,
+.testimonial-item,
+.counter,
+.bg-light.rounded {
+    border-radius: 14px !important;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.07);
+}
+
+.featurs .featurs-item .featurs-icon::after {
+    background: #22d3ee;
+}
+
+.fruite .fruite-item:hover,
+.vesitable .vesitable-item:hover {
+    box-shadow: 0 22px 60px rgba(14, 165, 233, 0.18);
+    transform: translateY(-4px);
+}
+
+.fruite .fruite-item .fruite-img img:hover,
+.vesitable .vesitable-item .vesitable-img img:hover {
+    transform: scale(1.06);
+}
+
+.fruite-img,
+.vesitable-img {
+    background: #f8fafc;
+}
+
+.fruite-img img,
+.vesitable-img img {
+    object-fit: contain !important;
+    padding: 18px;
+    aspect-ratio: 4 / 3;
+}
+
+.product-card h4 {
+    font-weight: 800;
+}
+
+.product-rating i {
+    margin-right: 2px;
+}
+
+.banner.bg-secondary {
+    background: linear-gradient(135deg, #0f172a, #0ea5e9) !important;
+}
+
+.banner .text-dark {
+    color: #e0f2fe !important;
+}
+
+.tech-side-banner {
+    overflow: hidden;
+    border-radius: 14px;
+}
+
+.footer {
+    background: #07152d !important;
+}
+
+.footer-newsletter {
+    border-bottom: 1px solid rgba(34, 211, 238, 0.35) !important;
+}
+
+.review-copy {
+    word-break: break-word;
+    overflow-wrap: break-word;
+    line-height: 1.8;
+}
+
+@media (max-width: 992px) {
+    .technova-hero {
+        min-height: auto;
+    }
+
+    .hero-search .form-control {
+        width: 100% !important;
+    }
+
+    .hero-search .btn {
+        position: static !important;
+        width: 100%;
+        margin-top: 12px;
+    }
+
+    .navbar {
+        height: auto;
+        min-height: 97px;
+    }
+}
