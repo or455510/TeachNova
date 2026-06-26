@@ -3,70 +3,80 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Order;
 use App\Models\Category;
-use App\Models\Products;
+use App\Models\Order;
 use App\Models\ProductImage;
+use App\Models\Products;
+use App\Models\reviews;
+use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
 
 class OrderController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+        $orders = Order::with(['items.product'])
+            ->when($request->filled('status'), fn ($query) => $query->where('status', $request->status))
+            ->when($request->filled('search'), function ($query) use ($request) {
+                $search = $request->search;
 
-        $orders = Order::with(['items.product'])->latest()->get();
+                $query->where(function ($q) use ($search) {
+                    $q->where('id', $search)
+                        ->orWhere('name', 'like', '%' . $search . '%')
+                        ->orWhere('phone', 'like', '%' . $search . '%')
+                        ->orWhere('city', 'like', '%' . $search . '%');
+                });
+            })
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
 
-        $statuses = [
-            'تم الطلب',
-            'يتم التجهيز',
-            'في انتظار الشحن',
-            'تم الشحن',
-            'في الطريق اليك',
-            'تم الاستلام',
-            'لا يرد',
-            'تم التأجيل',
-            'عنوان خاطيء',
-            'تم الالغاء',
-            'تم الارجاع',
+        $statuses = ['pending', 'processing', 'completed', 'cancelled'];
+
+        $stats = [
+            'products' => Products::count(),
+            'categories' => Category::count(),
+            'orders' => Order::count(),
+            'users' => User::count(),
+            'revenue' => Order::where('status', 'completed')->sum('total'),
+            'pending_orders' => Order::where('status', 'pending')->count(),
+            'completed_orders' => Order::where('status', 'completed')->count(),
+            'low_stock' => Products::where('stock', '<=', 5)->count(),
         ];
 
-        $counts = [
-            'all' => Order::count(),
-            'تم الطلب' => Order::where('status', 'تم الطلب')->count(),
-            'يتم التجهيز' => Order::where('status', 'يتم التجهيز')->count(),
-            'في انتظار الشحن' => Order::where('status', 'في انتظار الشحن')->count(),
-            'تم الشحن' => Order::where('status', 'تم الشحن')->count(),
-            'في الطريق اليك' => Order::where('status', 'في الطريق اليك')->count(),
-            'تم الاستلام' => Order::where('status', 'تم الاستلام')->count(),
-            'لا يرد' => Order::where('status', 'لا يرد')->count(),
-            'تم التأجيل' => Order::where('status', 'تم التأجيل')->count(),
-            'عنوان خاطيء' => Order::where('status', 'عنوان خاطيء')->count(),
-            'تم الالغاء' => Order::where('status', 'تم الالغاء')->count(),
-            'تم الارجاع' => Order::where('status', 'تم الارجاع')->count(),
-        ];
+        $lowStockProducts = Products::with('category')->where('stock', '<=', 5)->orderBy('stock')->take(6)->get();
+        $recentOrders = Order::latest()->take(5)->get();
+        $recentProducts = Products::with('category')->latest()->take(5)->get();
 
-        return view('Dashbord.index', compact('orders', 'statuses', 'counts'));
+        return view('Dashbord.index', compact(
+            'orders',
+            'statuses',
+            'stats',
+            'lowStockProducts',
+            'recentOrders',
+            'recentProducts'
+        ));
     }
 
     public function updateStatus(Request $request, Order $order)
     {
         $request->validate([
-            'status' => ['required', 'string', 'max:255'],
+            'status' => ['required', 'in:pending,processing,completed,cancelled'],
         ]);
 
-        $order->update([
-            'status' => $request->status,
-        ]);
+        $order->update(['status' => $request->status]);
 
-        return redirect()->route('admin.orders.index')
-            ->with('success', 'successfully updated order status');
+        return redirect()->route('admin.orders.index')->with('success', 'Order status updated successfully.');
     }
 
-    public function showCategories()
+    public function showCategories(Request $request)
     {
-        $categories = Category::latest()->get();
+        $categories = Category::withCount('products')
+            ->when($request->filled('search'), fn ($query) => $query->where('name', 'like', '%' . $request->search . '%'))
+            ->latest()
+            ->paginate(12)
+            ->withQueryString();
 
         return view('Dashbord.elaksam', compact('categories'));
     }
@@ -77,27 +87,38 @@ class OrderController extends Controller
             'name' => ['required', 'string', 'max:255'],
         ]);
 
-
         Category::create([
             'name' => $request->name,
+            'is_active' => true,
         ]);
 
-        return redirect()->route('admin.categories.index')
-            ->with('success', 'successfully created category');
+        return redirect()->route('admin.categories.index')->with('success', 'Category created successfully.');
     }
 
     public function destroyCategory(Category $category)
     {
         $category->delete();
 
-        return redirect()->route('admin.categories.index')
-            ->with('success', 'successfully deleted category');
+        return redirect()->route('admin.categories.index')->with('success', 'Category deleted successfully.');
     }
 
-    public function showProducts()
+    public function showProducts(Request $request)
     {
         $categories = Category::latest()->get();
-        $products = Products::with('category')->latest()->get();
+
+        $products = Products::with('category')
+            ->when($request->filled('search'), function ($query) use ($request) {
+                $search = $request->search;
+
+                $query->where(function ($q) use ($search) {
+                    $q->where('name', 'like', '%' . $search . '%')
+                        ->orWhere('description', 'like', '%' . $search . '%');
+                });
+            })
+            ->when($request->filled('category'), fn ($query) => $query->where('category_id', $request->category))
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
 
         return view('Dashbord.add_product', compact('products', 'categories'));
     }
@@ -108,31 +129,29 @@ class OrderController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string'],
             'price' => ['required', 'numeric', 'min:0'],
+            'stock' => ['nullable', 'integer', 'min:0'],
             'category_id' => ['required', 'exists:categories,id'],
             'main_image' => ['required', 'image', 'mimetypes:image/jpeg,image/png,image/webp', 'max:2048'],
         ]);
 
-        $imagePath = null;
+        $imagePath = $request->file('main_image')->store('products', 'public');
 
-        if ($request->hasFile('main_image')) {
-            $imagePath = $request->file('main_image')->store('products', 'public');
-        }
-
-        Products::create([
+        $product = Products::create([
             'name' => $request->name,
             'description' => $request->description,
             'price' => $request->price,
+            'stock' => $request->integer('stock', 0),
             'category_id' => $request->category_id,
             'main_image' => $imagePath,
+            'is_active' => true,
         ]);
 
         ProductImage::create([
-            'product_id' => Products::latest()->first()->id,
+            'product_id' => $product->id,
             'path' => $imagePath,
         ]);
 
-        return redirect()->route('admin.products.index')
-            ->with('success', 'saccessfully created product');
+        return redirect()->route('admin.products.index')->with('success', 'Product created successfully.');
     }
 
     public function destroyProduct(Products $product)
@@ -143,7 +162,35 @@ class OrderController extends Controller
 
         $product->delete();
 
-        return redirect()->route('admin.products.index')
-            ->with('success', 'successfully deleted product');
+        return redirect()->route('admin.products.index')->with('success', 'Product deleted successfully.');
+    }
+
+    public function showUsers(Request $request)
+    {
+        $users = User::withCount('orders')
+            ->when($request->filled('search'), function ($query) use ($request) {
+                $query->where('name', 'like', '%' . $request->search . '%')
+                    ->orWhere('email', 'like', '%' . $request->search . '%');
+            })
+            ->latest()
+            ->paginate(12)
+            ->withQueryString();
+
+        return view('Dashbord.users', compact('users'));
+    }
+
+    public function showReviews(Request $request)
+    {
+        $reviews = reviews::with('product')
+            ->when($request->filled('search'), function ($query) use ($request) {
+                $query->where('name', 'like', '%' . $request->search . '%')
+                    ->orWhere('email', 'like', '%' . $request->search . '%')
+                    ->orWhere('content', 'like', '%' . $request->search . '%');
+            })
+            ->latest()
+            ->paginate(12)
+            ->withQueryString();
+
+        return view('Dashbord.reviews', compact('reviews'));
     }
 }

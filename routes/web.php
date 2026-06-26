@@ -15,11 +15,11 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 
 Route::get('/', [indexController::class, 'index'])->name('home');
+Route::get('/index', fn () => redirect()->route('home'));
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [LoginController::class, 'login'])->name('login.post');
 Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register');
 Route::post('/register', [RegisterController::class, 'register'])->name('register.post');
-Route::post('/login', [LoginController::class, 'login'])->name('login.post');
 
 Route::get('/search', [indexController::class, 'search'])->name('products.search');
 Route::get('/shop', [indexController::class, 'shop'])->name('shop.index');
@@ -49,7 +49,7 @@ Route::get('/order/success/{order}', [successController::class, 'success'])->nam
 
 
 
-Route::prefix('admin')->name('admin.')->group(function () {
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
     Route::get('/dashboard', [OrderController::class, 'index'])->name('Dashbord');
 
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
@@ -62,8 +62,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/products', [OrderController::class, 'showProducts'])->name('products.index');
     Route::post('/products', [OrderController::class, 'createProduct'])->name('products.store');
     Route::delete('/products/{product}', [OrderController::class, 'destroyProduct'])->name('products.destroy');
+
+    Route::get('/users', [OrderController::class, 'showUsers'])->name('users.index');
+    Route::get('/reviews', [OrderController::class, 'showReviews'])->name('reviews.index');
 });
 
 
 Auth::routes();
-

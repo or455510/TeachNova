@@ -39,14 +39,14 @@ class Products extends Model
     public function getImageUrlAttribute(): string
     {
         if (empty($this->main_image)) {
-            return asset('img/products/placeholder.svg');
+            return asset('assets/img/products/default-electronics.jpg');
         }
 
         if (str_starts_with($this->main_image, 'http://') || str_starts_with($this->main_image, 'https://')) {
             return $this->main_image;
         }
 
-        if (str_starts_with($this->main_image, 'img/')) {
+        if (str_starts_with($this->main_image, 'assets/') || str_starts_with($this->main_image, 'img/')) {
             return asset($this->main_image);
         }
 
@@ -54,6 +54,6 @@ class Products extends Model
             return asset('storage/' . $this->main_image);
         }
 
-        return asset('img/products/placeholder.svg');
+        return asset('assets/img/products/default-electronics.jpg');
     }
 }

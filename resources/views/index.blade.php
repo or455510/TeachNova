@@ -16,7 +16,7 @@
 
                 <div class="col-md-12 col-lg-5">
                     <div class="hero-device-card">
-                        <img src="{{ asset('img/products/hero-tech.svg') }}" class="img-fluid w-100" alt="Latest electronics collection">
+                        <img src="{{ asset('assets/img/banners/hero-tech.jpg') }}" class="img-fluid w-100" alt="Latest electronics collection">
                     </div>
                 </div>
             </div>
@@ -46,7 +46,41 @@
         </div>
     </div>
 
-    <div class="container-fluid fruite py-5">
+    <div class="container-fluid py-5 category-showcase">
+        <div class="container py-5">
+            <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4">
+                <div>
+                    <h4 class="text-primary">Shop by Category</h4>
+                    <h1 class="mb-0">Find the Right Tech Faster</h1>
+                </div>
+                <a href="{{ route('shop.index') }}" class="btn border border-secondary rounded-pill px-4 text-primary">Browse All</a>
+            </div>
+            <div class="row g-4">
+                @foreach ($categories as $category)
+                    @php
+                        $categoryFile = match ($category->name) {
+                            'Smartphones' => 'smartphones.jpg',
+                            'Laptops' => 'laptops.jpg',
+                            'Tablets' => 'tablets.jpg',
+                            'Smart Watches' => 'smart-watches.jpg',
+                            'Headphones' => 'headphones.jpg',
+                            'Gaming' => 'gaming.jpg',
+                            'Computer Hardware' => 'computer-hardware.jpg',
+                            default => 'accessories.jpg',
+                        };
+                    @endphp
+                    <div class="col-6 col-md-4 col-xl-3">
+                        <a href="{{ route('shop.index', ['category' => $category->id]) }}" class="category-card">
+                            <img src="{{ asset('assets/img/categories/' . $categoryFile) }}" alt="{{ $category->name }}">
+                            <span>{{ $category->name }}</span>
+                        </a>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid tech-grid py-5">
         <div class="container py-5">
             <div class="tab-class text-center">
                 <div class="row g-4 align-items-center">
@@ -73,8 +107,8 @@
                                 @php $categoryProducts = $products->where('category_id', $category->id); @endphp
                                 @forelse ($categoryProducts as $product)
                                     <div class="col-md-6 col-lg-4 col-xl-3 d-flex">
-                                        <div class="rounded position-relative fruite-item product-card w-100">
-                                            <div class="fruite-img">
+                                        <div class="rounded position-relative tech-item product-card w-100">
+                                            <div class="tech-img">
                                                 <a href="{{ route('product.show', $product->id) }}">
                                                     <img src="{{ $product->image_url }}" class="img-fluid w-100 rounded-top" alt="{{ $product->name }}">
                                                 </a>
@@ -113,7 +147,7 @@
         </div>
     </div>
 
-    <div class="container-fluid vesitable py-5">
+    <div class="container-fluid tech-slider py-5">
         <div class="container py-5">
             <div class="d-flex justify-content-between align-items-end flex-wrap gap-3">
                 <div>
@@ -123,10 +157,10 @@
                 <a href="{{ route('shop.index') }}" class="btn border border-secondary rounded-pill px-4 text-primary">View All</a>
             </div>
 
-            <div class="owl-carousel vegetable-carousel justify-content-center">
+            <div class="owl-carousel tech-carousel justify-content-center">
                 @foreach ($products as $product)
-                    <div class="border border-primary rounded position-relative vesitable-item product-card">
-                        <div class="vesitable-img">
+                    <div class="border border-primary rounded position-relative tech-slider-item product-card">
+                        <div class="tech-slider-img">
                             <a href="{{ route('product.show', $product->id) }}">
                                 <img src="{{ $product->image_url }}" class="img-fluid w-100 rounded-top" alt="{{ $product->name }}">
                             </a>
@@ -164,7 +198,7 @@
                     </div>
                 </div>
                 <div class="col-lg-6">
-                    <img src="{{ asset('img/products/banner-tech.svg') }}" class="img-fluid w-100 rounded" alt="TechNova special offer">
+                    <img src="{{ asset('assets/img/banners/banner-tech.jpg') }}" class="img-fluid w-100 rounded" alt="TechNova special offer">
                 </div>
             </div>
         </div>

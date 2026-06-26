@@ -2,13 +2,13 @@
 
 @section('content')
 <style>
-    .fruite-item{height:100%;display:flex;flex-direction:column;overflow:hidden;background:#fff}
-    .fruite-img{width:100%;height:230px;overflow:hidden;background:#f8fafc}
-    .fruite-img img{width:100%;height:100%;object-fit:contain;display:block;padding:18px}
-    .fruite-item .p-4{flex:1;display:flex;flex-direction:column}
-    .fruite-item h4{font-size:20px;min-height:48px;margin-bottom:10px}
-    .fruite-item p{flex-grow:1;margin-bottom:15px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
-    .fruite-item .btn{white-space:nowrap}
+    .tech-item{height:100%;display:flex;flex-direction:column;overflow:hidden;background:#fff}
+    .tech-img{width:100%;height:230px;overflow:hidden;background:#f8fafc}
+    .tech-img img{width:100%;height:100%;object-fit:cover;display:block;padding:0}
+    .tech-item .p-4{flex:1;display:flex;flex-direction:column}
+    .tech-item h4{font-size:20px;min-height:48px;margin-bottom:10px}
+    .tech-item p{flex-grow:1;margin-bottom:15px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+    .tech-item .btn{white-space:nowrap}
     .pagination nav{width:100%;display:flex;justify-content:center}
     .pagination .pagination{display:flex!important;flex-direction:row!important;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px;margin:0;padding:0}
     .pagination .pagination li{list-style:none}
@@ -25,7 +25,7 @@
     </ol>
 </div>
 
-<div class="container-fluid fruite py-5">
+<div class="container-fluid tech-grid py-5">
     <div class="container py-5">
         <h1 class="mb-4">Explore TechNova Devices</h1>
 
@@ -60,11 +60,11 @@
 
                     <div class="row g-4">
                         <div class="col-lg-4 col-xl-3">
-                            <div class="row g-4 fruite">
+                            <div class="row g-4 tech-grid">
                                 <div class="col-lg-12">
                                     <div class="mb-4">
                                         <h4>Categories</h4>
-                                        <ul class="list-unstyled fruite-categorie">
+                                        <ul class="list-unstyled tech-categorie">
                                             @foreach ($categories as $category)
                                                 @php
                                                     $icon = match ($category->name) {
@@ -79,7 +79,7 @@
                                                     };
                                                 @endphp
                                                 <li>
-                                                    <div class="d-flex justify-content-between fruite-name">
+                                                    <div class="d-flex justify-content-between tech-name">
                                                         <a href="{{ route('shop.index', array_merge(request()->query(), ['category' => $category->id])) }}">
                                                             <i class="fas {{ $icon }} me-2"></i>{{ $category->name }}
                                                         </a>
@@ -93,7 +93,7 @@
 
                                 <div class="col-lg-12">
                                     <div class="position-relative tech-side-banner">
-                                        <img src="{{ asset('img/products/banner-tech.svg') }}" class="img-fluid w-100 rounded" alt="TechNova electronics deals">
+                                        <img src="{{ asset('assets/img/banners/banner-tech.jpg') }}" class="img-fluid w-100 rounded" alt="TechNova electronics deals">
                                         <div class="position-absolute" style="top: 50%; right: 18px; transform: translateY(-50%);">
                                             <h3 class="text-white fw-bold">Premium<br>Tech<br>Deals</h3>
                                         </div>
@@ -106,8 +106,8 @@
                             <div class="row g-4">
                                 @forelse ($products as $product)
                                     <div class="col-md-6 col-lg-6 col-xl-4 d-flex">
-                                        <div class="rounded position-relative fruite-item product-card w-100">
-                                            <div class="fruite-img">
+                                        <div class="rounded position-relative tech-item product-card w-100">
+                                            <div class="tech-img">
                                                 <a href="{{ route('product.show', $product->id) }}">
                                                     <img src="{{ $product->image_url }}" class="img-fluid w-100 rounded-top" alt="{{ $product->name }}">
                                                 </a>

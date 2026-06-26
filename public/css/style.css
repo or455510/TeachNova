@@ -279,80 +279,80 @@
 
 
 /*** Product Grid Start ***/
-.fruite .tab-class .nav-item a.active {
+.tech-grid .tab-class .nav-item a.active {
     background: var(--bs-secondary) !important;
 }
 
-.fruite .tab-class .nav-item a.active span {
+.tech-grid .tab-class .nav-item a.active span {
     color: var(--bs-white) !important;
 }
 
-.fruite .fruite-categorie .fruite-name {
+.tech-grid .tech-categorie .tech-name {
     line-height: 40px;
 }
 
-.fruite .fruite-categorie .fruite-name a {
+.tech-grid .tech-categorie .tech-name a {
     transition: 0.5s;
 }
 
-.fruite .fruite-categorie .fruite-name a:hover {
+.tech-grid .tech-categorie .tech-name a:hover {
     color: var(--bs-secondary);
 }
 
-.fruite .fruite-item {
+.tech-grid .tech-item {
     height: 100%;
     transition: 0.5s;
 }
-.fruite .fruite-item:hover {
+.tech-grid .tech-item:hover {
     box-shadow: 0 0 55px rgba(0, 0, 0, 0.4);
 }
 
-.fruite .fruite-item .fruite-img {
+.tech-grid .tech-item .tech-img {
     overflow: hidden;
     transition: 0.5s;
     border-radius: 10px 10px 0 0;
 }
 
-.fruite .fruite-item .fruite-img img {
+.tech-grid .tech-item .tech-img img {
     transition: 0.5s;
 }
 
-.fruite .fruite-item .fruite-img img:hover {
+.tech-grid .tech-item .tech-img img:hover {
     transform: scale(1.3);
 }
 /*** Product Grid End ***/
 
 
-/*** vesitable Start ***/
-.vesitable .vesitable-item {
+/*** tech-slider Start ***/
+.tech-slider .tech-slider-item {
     height: 100%;
     transition: 0.5s;
 }
 
-.vesitable .vesitable-item:hover {
+.tech-slider .tech-slider-item:hover {
     box-shadow: 0 0 55px rgba(0, 0, 0, 0.4);
 }
 
-.vesitable .vesitable-item .vesitable-img {
+.tech-slider .tech-slider-item .tech-slider-img {
     overflow: hidden;
     transition: 0.5s;
     border-radius: 10px 10px 0 0;
 }
 
-.vesitable .vesitable-item .vesitable-img img {
+.tech-slider .tech-slider-item .tech-slider-img img {
     transition: 0.5s;
 }
 
-.vesitable .vesitable-item .vesitable-img img:hover {
+.tech-slider .tech-slider-item .tech-slider-img img:hover {
     transform: scale(1.2);
 }
 
-.vesitable .owl-stage {
+.tech-slider .owl-stage {
     margin: 50px 0;
     position: relative;
 }
 
-.vesitable .owl-nav .owl-prev {
+.tech-slider .owl-nav .owl-prev {
     position: absolute;
     top: -8px;
     right: 0;
@@ -364,12 +364,12 @@
 
 }
 
-.vesitable .owl-nav .owl-prev:hover {
+.tech-slider .owl-nav .owl-prev:hover {
     background: var(--bs-secondary);
     color: var(--bs-white);
 }
 
-.vesitable .owl-nav .owl-next {
+.tech-slider .owl-nav .owl-next {
     position: absolute;
     top: -8px;
     right: 88px;
@@ -380,11 +380,11 @@
     transition: 0.5s;
 }
 
-.vesitable .owl-nav .owl-next:hover {
+.tech-slider .owl-nav .owl-next:hover {
     background: var(--bs-secondary);
     color: var(--bs-white);
 }
-/*** vesitable End ***/
+/*** tech-slider End ***/
 
 
 /*** Banner Section Start ***/
@@ -599,10 +599,32 @@ a:hover {
     font-weight: 600;
 }
 
+.cart-count-badge {
+    max-width: 34px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.nav-user-name {
+    display: inline-block;
+    max-width: 140px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: bottom;
+}
+
+.flash-message {
+    margin-top: 150px;
+}
+
 .hero-header {
     background:
         linear-gradient(110deg, rgba(7, 21, 45, 0.96), rgba(14, 43, 79, 0.88)),
-        url(../img/products/hero-tech.svg);
+        url(../assets/img/banners/hero-tech.jpg);
     background-position: center center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -634,7 +656,7 @@ a:hover {
 .page-header {
     background:
         linear-gradient(110deg, rgba(7, 21, 45, 0.9), rgba(14, 43, 79, 0.78)),
-        url(../img/products/banner-tech.svg);
+        url(../assets/img/banners/banner-tech.jpg);
     background-position: center center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -654,31 +676,75 @@ a:hover {
     background: #22d3ee;
 }
 
-.fruite .fruite-item:hover,
-.vesitable .vesitable-item:hover {
+.tech-grid .tech-item:hover,
+.tech-slider .tech-slider-item:hover {
     box-shadow: 0 22px 60px rgba(14, 165, 233, 0.18);
     transform: translateY(-4px);
 }
 
-.fruite .fruite-item .fruite-img img:hover,
-.vesitable .vesitable-item .vesitable-img img:hover {
+.tech-grid .tech-item .tech-img img:hover,
+.tech-slider .tech-slider-item .tech-slider-img img:hover {
     transform: scale(1.06);
 }
 
-.fruite-img,
-.vesitable-img {
+.tech-img,
+.tech-slider-img {
     background: #f8fafc;
 }
 
-.fruite-img img,
-.vesitable-img img {
-    object-fit: contain !important;
-    padding: 18px;
+.tech-img img,
+.tech-slider-img img {
+    object-fit: cover !important;
+    padding: 0;
     aspect-ratio: 4 / 3;
 }
 
 .product-card h4 {
     font-weight: 800;
+}
+
+.category-card {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 14px;
+    min-height: 170px;
+    color: #ffffff;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+}
+
+.category-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.category-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.08), rgba(15, 23, 42, 0.74));
+}
+
+.category-card span {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 16px;
+    z-index: 1;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 18px;
+}
+
+.category-card:hover {
+    color: #ffffff;
+}
+
+.category-card:hover img {
+    transform: scale(1.06);
 }
 
 .product-rating i {
@@ -730,5 +796,9 @@ a:hover {
     .navbar {
         height: auto;
         min-height: 97px;
+    }
+
+    .flash-message {
+        margin-top: 105px;
     }
 }

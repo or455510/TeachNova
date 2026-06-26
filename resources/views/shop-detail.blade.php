@@ -9,7 +9,7 @@
     .review-text{margin-bottom:0;color:#444;line-height:1.8;word-break:break-word;overflow-wrap:break-word}
     .related-card{background:#fff;border:1px solid #0ea5e9;border-radius:12px;overflow:hidden;height:100%;display:flex;flex-direction:column}
     .related-image-wrap{width:100%;height:220px;overflow:hidden;background:#f8fafc}
-    .related-image{width:100%;height:100%;object-fit:contain;display:block;padding:18px}
+    .related-image{width:100%;height:100%;object-fit:cover;display:block;padding:0}
     .related-card-body{padding:20px;display:flex;flex-direction:column;flex:1}
     .related-title{font-size:20px;font-weight:700;margin-bottom:10px;min-height:48px}
     .related-desc{color:#666;line-height:1.7;margin-bottom:15px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;min-height:78px}
@@ -154,14 +154,14 @@
             </div>
 
             <div class="col-lg-4 col-xl-3">
-                <div class="row g-4 fruite">
+                <div class="row g-4 tech-grid">
                     <div class="col-lg-12">
                         <div class="mb-4">
                             <h4>Categories</h4>
-                            <ul class="list-unstyled fruite-categorie">
+                            <ul class="list-unstyled tech-categorie">
                                 @foreach ($categories as $category)
                                     <li>
-                                        <div class="d-flex justify-content-between fruite-name">
+                                        <div class="d-flex justify-content-between tech-name">
                                             <a href="{{ route('shop.index', ['category' => $category->id]) }}"><i class="fas fa-microchip me-2"></i>{{ $category->name }}</a>
                                             <span>({{ $category->products_count ?? 0 }})</span>
                                         </div>
@@ -172,7 +172,7 @@
                     </div>
                     <div class="col-lg-12">
                         <div class="position-relative">
-                            <img src="{{ asset('img/products/banner-tech.svg') }}" class="img-fluid w-100 rounded" alt="TechNova deals">
+                            <img src="{{ asset('assets/img/banners/banner-tech.jpg') }}" class="img-fluid w-100 rounded" alt="TechNova deals">
                             <div class="position-absolute" style="top: 50%; right: 10px; transform: translateY(-50%);">
                                 <h3 class="text-white fw-bold">Upgrade<br>Your<br>Setup</h3>
                             </div>
@@ -184,8 +184,8 @@
 
         <h1 class="fw-bold mb-4">Related Products</h1>
         @if ($relatedProducts->count())
-            <div class="vesitable">
-                <div class="owl-carousel vegetable-carousel">
+            <div class="tech-slider">
+                <div class="owl-carousel tech-carousel">
                     @foreach ($relatedProducts as $product)
                         <div class="px-2">
                             <div class="related-card position-relative">

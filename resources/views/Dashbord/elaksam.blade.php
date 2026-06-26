@@ -1,128 +1,72 @@
-<!DOCTYPE html>
-<html lang="en">
+@extends('Dashbord.layout')
 
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TechNova Admin - Categories</title>
+@section('title', 'TechNova Admin - Categories')
+@section('page-title', 'Categories Management')
 
-    <!-- link file fontAwesome -->
-
-    <link rel="stylesheet" href="fontAwesome/css/all.css" />
-
-    <!-- link File Swiper css -->
-    <link rel="stylesheet" href="swiperJs/swiper-bundle.min.css">
-
-    <!-- Link File CSS -->
-    <link rel="stylesheet" href="{{ asset('assetsDashboard/css/style.css') }}">
-
-</head>
-
-<body>
-    @include('layout.sid_bar')
-
-<div class="notfcation">
-    <span>
-        <i onclick="showSecTogle('.drobdwon')" id="bell-btn" class="fa-solid fa-bell"></i>
-    </span>
-    <ul class="drobdwon">
-        <li>تم الالغاء <span>3</span></li>
-        <li>تم الارجاع <span>2</span></li>
-    </ul>
-</div>
-
-<div class="contanier">
-
-    <div class="top-sec">
-        <h4>الأقسام</h4>
-
-        <button onclick="document.querySelector('.add-kesm').style.display='block'" class="btn">
-            اضافة قسم <i class="fa-solid fa-plus"></i>
-        </button>
-    </div>
-
-    @if (session('success'))
-        <div class="alert alert-success" style="margin: 15px 0;">
-            {{ session('success') }}
-        </div>
-    @endif
-
-    @if ($errors->any())
-        <div class="alert alert-danger" style="margin: 15px 0;">
-            <ul style="margin:0; padding-right:20px;">
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
-
-    <table>
-        <thead>
-            <tr>
-                <td>#</td>
-                <td>اسم القسم</td>
-                <td>تحرير</td>
-            </tr>
-        </thead>
-
-        <tbody>
-            @forelse ($categories as $cat)
-                <tr>
-                    <td>{{ $cat->id }}</td>
-
-                    <td>{{ $cat->name }}</td>
-
-                    <td>
-                        <form action="{{ route('admin.categories.destroy', $cat->id) }}" method="POST" style="display:inline;">
-                            @csrf
-                            @method('DELETE')
-
-                            <button type="submit" style="background:none;border:none;cursor:pointer;">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
-                        </form>
-                    </td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="3">لا توجد أقسام حالياً</td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
-
-</div>
-
-<div class="add-kesm" style="display:none;">
-
-    <i onclick="closeSec('.add-kesm')" class="fa-solid fa-circle-xmark"></i>
-
-    <div class="top-sec">
-        <h4>اضافة قسم</h4>
-    </div>
-
-    <div class="cont-add">
-        <form method="POST" action="{{ route('admin.categories.store') }}">
-            @csrf
-
-            <div class="inp-add">
-                <div class="all-input">
-                    <div class="inp">
-                        <label for="">اسم القسم</label>
-
-                        <input type="text" name="name" placeholder="اسم القسم" value="{{ old('name') }}">
-                    </div>
-
-                    <button type="submit" class="btn">اضافة القسم</button>
-                </div>
+@section('content')
+    <section class="tn-card tn-card-pad" style="margin-bottom: 18px;">
+        <div class="tn-toolbar">
+            <div>
+                <h2 class="tn-section-title" style="margin-bottom: 4px;">Categories</h2>
+                <p class="tn-muted" style="margin: 0;">Organize smartphones, laptops, accessories, gaming, and hardware.</p>
             </div>
+            <form class="tn-filter-form" method="GET" action="{{ route('admin.categories.index') }}">
+                <input class="tn-input" type="search" name="search" placeholder="Search categories..." value="{{ request('search') }}">
+                <button class="tn-btn tn-btn-primary" type="submit"><i class="fa-solid fa-search"></i> Search</button>
+            </form>
+        </div>
+
+        <div class="tn-table-wrap">
+            <table class="tn-table">
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Products</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($categories as $category)
+                        <tr>
+                            <td>
+                                <strong>{{ $category->name }}</strong>
+                                <div class="tn-muted">Electronics catalog group</div>
+                            </td>
+                            <td><span class="tn-badge tn-badge-processing">{{ $category->products_count }} products</span></td>
+                            <td>{{ $category->created_at?->format('M d, Y') }}</td>
+                            <td>
+                                <form method="POST" action="{{ route('admin.categories.destroy', $category) }}" onsubmit="return confirm('Delete this category?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button class="tn-btn tn-btn-danger" type="submit">
+                                        <i class="fa-solid fa-trash"></i>
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="4"><div class="tn-empty">No categories found.</div></td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+
+        <div class="tn-pagination">{{ $categories->links() }}</div>
+    </section>
+
+    <section class="tn-card tn-card-pad">
+        <h2 class="tn-section-title">Add Category</h2>
+        <form class="tn-filter-form" method="POST" action="{{ route('admin.categories.store') }}">
+            @csrf
+            <input class="tn-input" type="text" name="name" placeholder="Category name" value="{{ old('name') }}" required>
+            <button class="tn-btn tn-btn-primary" type="submit">
+                <i class="fa-solid fa-plus"></i>
+                Create Category
+            </button>
         </form>
-    </div>
-</div>
-
-    <script src="{{ asset('assetsDashboard/js/main.js') }}"></script>
-</body>
-
-</html>
+    </section>
+@endsection

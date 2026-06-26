@@ -1,226 +1,142 @@
-<!DOCTYPE html>
-<html lang="en">
+@extends('Dashbord.layout')
 
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TechNova Admin - Orders</title>
+@section('title', 'TechNova Admin - Dashboard')
+@section('page-title', 'Dashboard Overview')
 
-    <!-- link file fontAwesome -->
+@section('content')
+    @php
+        $statCards = [
+            ['label' => 'Total Products', 'value' => number_format($stats['products']), 'icon' => 'fa-box-open'],
+            ['label' => 'Total Categories', 'value' => number_format($stats['categories']), 'icon' => 'fa-layer-group'],
+            ['label' => 'Total Orders', 'value' => number_format($stats['orders']), 'icon' => 'fa-cart-shopping'],
+            ['label' => 'Total Users', 'value' => number_format($stats['users']), 'icon' => 'fa-users'],
+            ['label' => 'Total Revenue', 'value' => '$' . number_format($stats['revenue'], 2), 'icon' => 'fa-dollar-sign'],
+            ['label' => 'Pending Orders', 'value' => number_format($stats['pending_orders']), 'icon' => 'fa-clock'],
+            ['label' => 'Completed Orders', 'value' => number_format($stats['completed_orders']), 'icon' => 'fa-circle-check'],
+            ['label' => 'Low Stock Products', 'value' => number_format($stats['low_stock']), 'icon' => 'fa-triangle-exclamation'],
+        ];
+    @endphp
 
-    <link rel="stylesheet" href="fontAwesome/css/all.css" />
-
-    <!-- link File Swiper css -->
-    <link rel="stylesheet" href="swiperJs/swiper-bundle.min.css">
-
-    <!-- Link File CSS -->
-    <link rel="stylesheet" href="{{ asset('assetsDashboard/css/style.css') }}">
-
-</head>
-
-<body>
-    @include('layout.sid_bar')
-
-<div class="contanier">
-    <div class="top-sec">
-        <h4>لوحة التحكم</h4>
-    </div>
-
-    <div class="cont-fulid">
-        <div class="boxs">
-
-            <div class="box active">
-                <div class="row">
-                    <span><span>{{ $counts['all'] }}</span></span>
-                    <i class="fa-solid fa-cart-shopping"></i>
+    <section class="tn-stats-grid">
+        @foreach ($statCards as $card)
+            <article class="tn-card tn-stat">
+                <div class="tn-stat-top">
+                    <span class="tn-stat-icon"><i class="fa-solid {{ $card['icon'] }}"></i></span>
                 </div>
-                <h4>كل الطلبات</h4>
-            </div>
+                <p class="tn-stat-label">{{ $card['label'] }}</p>
+                <p class="tn-stat-value">{{ $card['value'] }}</p>
+            </article>
+        @endforeach
+    </section>
 
-            <div class="box">
-                <div class="row">
-                    <span>{{ $counts['تم الطلب'] }}</span>
-                    <i class="fa-regular fa-calendar-check"></i>
+    <section class="tn-grid-2" style="margin-bottom: 18px;">
+        <div class="tn-card tn-card-pad">
+            <h2 class="tn-section-title">Low Stock Products</h2>
+            @forelse ($lowStockProducts as $product)
+                <div class="tn-mini-row">
+                    <img class="tn-thumb" src="{{ $product->image_url }}" alt="{{ $product->name }}">
+                    <div>
+                        <strong>{{ $product->name }}</strong>
+                        <div class="tn-muted">{{ $product->category?->name ?? 'Uncategorized' }}</div>
+                    </div>
+                    <span class="tn-badge {{ $product->stock <= 5 ? 'tn-badge-low' : 'tn-badge-ok' }}">{{ $product->stock }} left</span>
                 </div>
-                <h4>تم الطلب</h4>
-            </div>
-
-            <div class="box">
-                <div class="row">
-                    <span>{{ $counts['يتم التجهيز'] }}</span>
-                    <i class="fa-solid fa-list-check"></i>
-                </div>
-                <h4>يتم التجهيز</h4>
-            </div>
-
-            <div class="box">
-                <div class="row">
-                    <span>{{ $counts['في انتظار الشحن'] }}</span>
-                    <i class="fa-solid fa-truck-ramp-box"></i>
-                </div>
-                <h4>في انتظار الشحن</h4>
-            </div>
-
-            <div class="box">
-                <div class="row">
-                    <span>{{ $counts['تم الشحن'] }}</span>
-                    <i class="fa-solid fa-truck-arrow-right"></i>
-                </div>
-                <h4>تم الشحن</h4>
-            </div>
-
-            <div class="box">
-                <div class="row">
-                    <span>{{ $counts['في الطريق اليك'] }}</span>
-                    <i class="fa-solid fa-truck-fast"></i>
-                </div>
-                <h4>في الطريق اليك</h4>
-            </div>
-
-            <div class="box">
-                <div class="row">
-                    <span>{{ $counts['تم الاستلام'] }}</span>
-                    <i class="fa-solid fa-user-check"></i>
-                </div>
-                <h4>تم الاستلام</h4>
-            </div>
-
-            <div class="box">
-                <div class="row">
-                    <span>{{ $counts['لا يرد'] }}</span>
-                    <i class="fa-solid fa-phone-slash"></i>
-                </div>
-                <h4>لا يرد</h4>
-            </div>
-
-            <div class="box">
-                <div class="row">
-                    <span>{{ $counts['تم التأجيل'] }}</span>
-                    <i class="fa-solid fa-file-circle-exclamation"></i>
-                </div>
-                <h4>تم التأجيل</h4>
-            </div>
-
-            <div class="box">
-                <div class="row">
-                    <span>{{ $counts['عنوان خاطيء'] }}</span>
-                    <i class="fa-solid fa-map-location-dot"></i>
-                </div>
-                <h4>عنوان خاطيء</h4>
-            </div>
-
+            @empty
+                <div class="tn-empty">No low-stock products right now.</div>
+            @endforelse
         </div>
-    </div>
 
-    <div class="show-desc-order">
-        <h4 class="title-order">تفاصيل الطلب</h4>
-        <i onclick="closeSec('.show-desc-order')" class="fa-solid fa-circle-xmark"></i>
-    </div>
+        <div class="tn-card tn-card-pad">
+            <h2 class="tn-section-title">Recent Products</h2>
+            @forelse ($recentProducts as $product)
+                <div class="tn-mini-row">
+                    <img class="tn-thumb" src="{{ $product->image_url }}" alt="{{ $product->name }}">
+                    <div>
+                        <strong>{{ $product->name }}</strong>
+                        <div class="tn-muted">${{ number_format($product->price, 2) }}</div>
+                    </div>
+                    <span class="tn-badge {{ $product->stock <= 5 ? 'tn-badge-low' : 'tn-badge-ok' }}">Stock {{ $product->stock }}</span>
+                </div>
+            @empty
+                <div class="tn-empty">No products yet.</div>
+            @endforelse
+        </div>
+    </section>
 
-    <table>
-        <thead>
-            <tr>
-                <td class="checkboxtable"><input type="checkbox"></td>
-                <td>رقم الطلب</td>
-                <td>العميل</td>
-                <td>الحالة</td>
-                <td>الاجمالي</td>
-                <td>تاريخ الاضافة</td>
-                <td>تحرير</td>
-            </tr>
-        </thead>
+    <section class="tn-card tn-card-pad">
+        <div class="tn-toolbar">
+            <div>
+                <h2 class="tn-section-title" style="margin-bottom: 4px;">Orders</h2>
+                <p class="tn-muted" style="margin: 0;">Track orders, payment method, totals, and fulfillment status.</p>
+            </div>
+            <form class="tn-filter-form" method="GET" action="{{ route('admin.orders.index') }}">
+                <input class="tn-input" type="search" name="search" placeholder="Search order, customer, phone..." value="{{ request('search') }}">
+                <select class="tn-select" name="status">
+                    <option value="">All Statuses</option>
+                    @foreach ($statuses as $status)
+                        <option value="{{ $status }}" @selected(request('status') === $status)>{{ ucfirst($status) }}</option>
+                    @endforeach
+                </select>
+                <button class="tn-btn tn-btn-primary" type="submit"><i class="fa-solid fa-filter"></i> Filter</button>
+            </form>
+        </div>
 
-        <tbody>
-            @foreach ($orders as $order)
-                <tr>
-                    <td class="checkboxtable"><input type="checkbox"></td>
-                    <td>{{ $order->id }}</td>
-                    <td>{{ $order->name }}</td>
+        <div class="tn-table-wrap">
+            <table class="tn-table">
+                <thead>
+                    <tr>
+                        <th>Order</th>
+                        <th>Customer</th>
+                        <th>Total</th>
+                        <th>Payment</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                        <th>Items</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($orders as $order)
+                        <tr>
+                            <td><strong>#{{ $order->id }}</strong></td>
+                            <td>
+                                <strong>{{ $order->name }}</strong>
+                                <div class="tn-muted">{{ $order->phone }} · {{ $order->city }}</div>
+                            </td>
+                            <td>${{ number_format($order->total, 2) }}</td>
+                            <td>{{ strtoupper($order->payment_method) }}</td>
+                            <td>
+                                <form method="POST" action="{{ route('admin.orders.updateStatus', $order) }}">
+                                    @csrf
+                                    <select class="tn-select" name="status" onchange="this.form.submit()">
+                                        @foreach ($statuses as $status)
+                                            <option value="{{ $status }}" @selected($order->status === $status)>{{ ucfirst($status) }}</option>
+                                        @endforeach
+                                    </select>
+                                </form>
+                            </td>
+                            <td>{{ $order->created_at?->format('M d, Y H:i') }}</td>
+                            <td>
+                                @forelse ($order->items as $item)
+                                    <div class="tn-order-item">
+                                        <img class="tn-thumb" src="{{ $item->product?->image_url ?? asset('assets/img/products/default-electronics.jpg') }}" alt="{{ $item->product?->name ?? 'Product' }}">
+                                        <span>{{ $item->product?->name ?? 'Deleted product' }} × {{ $item->qty }}</span>
+                                    </div>
+                                @empty
+                                    <span class="tn-muted">No items</span>
+                                @endforelse
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="7">
+                                <div class="tn-empty">No orders found.</div>
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
 
-                    <td>
-                        <form method="POST" action="{{ route('admin.orders.updateStatus', $order->id) }}">
-                            @csrf
-
-                            <select name="status" onchange="this.form.submit()">
-                                <option disabled>اختر الحالة</option>
-
-                                @foreach ($statuses as $status)
-                                    <option value="{{ $status }}" {{ $order->status == $status ? 'selected' : '' }}>
-                                        {{ $status }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </form>
-                    </td>
-
-                    <td>{{ $order->total }} جنيه</td>
-                    <td>{{ $order->created_at?->format('Y-m-d H:i') }}</td>
-                    <td>
-                        <i onclick="showSec('.show-edit-order');scrltop();" class="fa-solid fa-pen"></i>
-                        <i onclick="toggleOrderInfo('order-info-{{ $order->id }}')" class="fa-solid fa-eye"></i>
-                    </td>
-                </tr>
-
-                <tr id="order-info-{{ $order->id }}" class="show-more-info" style="display:none;">
-                    <td colspan="7">
-                        <div class="div-moreinf">
-                            <div class="more-info-order">
-                                <p>العنوان : <span>{{ $order->address }}</span></p>
-                                <p>الموبايل : <span>{{ $order->phone }}</span></p>
-                                <p>المدينة : <span>{{ $order->city }}</span></p>
-                            </div>
-
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <td colspan="2">الطلبات</td>
-                                        <td>الكمية</td>
-                                        <td>سعر الوحدة</td>
-                                        <td>الاجمالي</td>
-                                    </tr>
-                                </thead>
-
-                                <tbody class="tbdoy-desc">
-                                    @forelse ($order->items as $item)
-                                        <tr>
-                                            <td>
-                                                <img src="{{ $item->product ? $item->product->image_url : asset('img/products/placeholder.svg') }}"
-                                                    alt="">
-                                            </td>
-
-                                            <td>{{ $item->product->name ?? 'منتج محذوف' }}</td>
-                                            <td>{{ $item->qty }}</td>
-                                            <td>{{ $item->price }} جنيه</td>
-                                            <td>{{ $item->total }} جنيه</td>
-                                        </tr>
-                                    @empty
-                                        <tr>
-                                            <td colspan="5">لا يوجد عناصر داخل هذا الطلب</td>
-                                        </tr>
-                                    @endforelse
-                                </tbody>
-                            </table>
-                        </div>
-                    </td>
-                </tr>
-            @endforeach
-        </tbody>
-    </table>
-</div>
-
-<script>
-    function toggleOrderInfo(id) {
-        const row = document.getElementById(id);
-        if (row.style.display === 'none' || row.style.display === '') {
-            row.style.display = 'table-row';
-        } else {
-            row.style.display = 'none';
-        }
-    }
-</script>
-
-    <script src="{{ asset('assetsDashboard/js/main.js') }}"></script>
-</body>
-
-</html>
+        <div class="tn-pagination">{{ $orders->links() }}</div>
+    </section>
+@endsection

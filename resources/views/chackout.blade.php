@@ -141,7 +141,7 @@
                                         <th scope="row">
                                             <div class="d-flex align-items-center mt-2">
                                                 <img
-                                                    src="{{ $item['image'] ?? asset('img/products/placeholder.svg') }}"
+                                                    src="{{ $item['image'] ?? asset('assets/img/products/default-electronics.jpg') }}"
                                                     class="img-fluid rounded-circle"
                                                     style="width: 90px; height: 90px;"
                                                     alt="">

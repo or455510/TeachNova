@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\Order;
 use App\Models\Products;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Cookie;
 
 class CheckoutController extends Controller
 {
@@ -146,8 +147,8 @@ foreach ($items as $item) {
     });
 
     session()->forget('cart');
-    cookie()->queue('cart_count', encrypt(0), 60 * 24 * 7);
+    Cookie::queue(Cookie::forget('cart_count'));
 
-    return redirect()->route('order.success', $order->id);
+    return redirect()->route('home')->with('success', 'Order placed successfully.');
 }
 }

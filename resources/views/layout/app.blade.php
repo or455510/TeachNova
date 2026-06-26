@@ -72,13 +72,19 @@
                             <i class="fas fa-search text-primary"></i>
                         </button>
                         @php
-                            $cartCount = request()->cookie('cart_count') ?: 0;
+                            $cartCount = collect(session('cart', []))->sum(function ($item) {
+                                if (is_array($item)) {
+                                    return (int) ($item['qty'] ?? $item['quantity'] ?? 1);
+                                }
+
+                                return is_numeric($item) ? (int) $item : 0;
+                            });
                         @endphp
 
                         <a href="{{ route('cart.index') }}" class="position-relative me-4 my-auto" aria-label="Shopping cart">
                             <i class="fa fa-shopping-bag fa-2x"></i>
                             @if ($cartCount > 0)
-                                <span class="position-absolute bg-secondary rounded-circle d-flex align-items-center justify-content-center text-dark px-1" style="top: -5px; left: 15px; height: 20px; min-width: 20px;">
+                                <span class="cart-count-badge position-absolute bg-secondary rounded-circle d-flex align-items-center justify-content-center text-dark px-1" style="top: -5px; left: 15px; height: 20px; min-width: 20px;">
                                     {{ $cartCount }}
                                 </span>
                             @endif
@@ -98,7 +104,7 @@
                             @else
                                 <li class="nav-item dropdown">
                                     <a id="navbarDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
-                                        {{ Auth::user()->name }}
+                                        <span class="nav-user-name">{{ Auth::user()->name }}</span>
                                     </a>
                                     <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
                                         <a class="dropdown-item" href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
@@ -137,6 +143,12 @@
             </div>
         </div>
     </div>
+
+    @if (session('success'))
+        <div class="container flash-message">
+            <div class="alert alert-success mb-0">{{ session('success') }}</div>
+        </div>
+    @endif
 
     @yield('content')
 
@@ -224,8 +236,8 @@
 
     <script>
         $(function() {
-            if ($('.vegetable-carousel').length) {
-                $('.vegetable-carousel').owlCarousel({
+            if ($('.tech-carousel').length) {
+                $('.tech-carousel').owlCarousel({
                     loop: true,
                     margin: 20,
                     nav: true,

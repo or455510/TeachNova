@@ -52,12 +52,8 @@ class CartController extends Controller
 
         $request->session()->put('cart', $cart);
 
-        // هنحدث Cookie فيها cart_count
-        $count = array_sum(array_map(fn($r)=> (int)$r['qty'], $cart));
-
         return back()
-            ->with('success', 'Added to cart')
-            ->cookie('cart_count', $count, 60 * 24 * 30); // 30 يوم
+            ->with('success', 'Added to cart');
     }
 
     public function update(Request $request)
@@ -76,11 +72,8 @@ class CartController extends Controller
 
         $request->session()->put('cart', $cart);
 
-        $count = array_sum(array_map(fn($r)=> (int)$r['qty'], $cart));
-
         return back()
-            ->with('success','Cart updated')
-            ->cookie('cart_count', $count, 60 * 24 * 30);
+            ->with('success','Cart updated');
     }
 
     public function remove(Request $request, Products $product)
@@ -89,11 +82,8 @@ class CartController extends Controller
         unset($cart[$product->id]);
         $request->session()->put('cart', $cart);
 
-        $count = array_sum(array_map(fn($r)=> (int)$r['qty'], $cart));
-
         return back()
-            ->with('success','Removed')
-            ->cookie('cart_count', $count, 60 * 24 * 30);
+            ->with('success','Removed');
     }
 
     public function clear(Request $request)
@@ -101,7 +91,6 @@ class CartController extends Controller
         $request->session()->forget('cart');
 
         return back()
-            ->with('success','Cart cleared')
-            ->cookie('cart_count', 0, 60 * 24 * 30);
+            ->with('success','Cart cleared');
     }
 }
